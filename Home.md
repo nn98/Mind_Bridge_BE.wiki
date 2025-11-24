@@ -11,4 +11,4 @@ _2025. 04. ~ 2025. 10._
 - [리팩토링 #1 ‐ AdminQueryService](https://github.com/nn98/Mind_Bridge_BE/wiki/%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81-%231-%E2%80%90-AdminQueryService)
 - [리팩토링 #2 ‐ AuthService](https://github.com/nn98/Mind_Bridge_BE/wiki/%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81-%232-%E2%80%90-AuthService)
 - [리팩토링 #3 ‐ Chat(Service Controller)](https://github.com/nn98/Mind_Bridge_BE/wiki/%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81-%233-%E2%80%90-Chat(Service-Controller))
-- [리팩토링 #4 ‐ DailyMetrics, Emotion, Http](https://github.com/nn98/Mind_Bridge_BE/wiki/%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81-%234-%E2%80%90-DailyMetrics,-Emotion,-HttpMetrics,-Post)
+- [리팩토링 #4 ‐ DailyMetrics, Emotion, HttpMetrics, Post](https://github.com/nn98/Mind_Bridge_BE/wiki/%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81-%234-%E2%80%90-DailyMetrics,-Emotion,-HttpMetrics,-Post)
