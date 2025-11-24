@@ -475,9 +475,7 @@ public void deletePost(Long id) {
 ***
 
 <details>
-```
 <summary><h1>3. UserDistribution – 통계 집계 로직 헬퍼 추출</h1></summary>
-```
 
 ```java
 // Before: getUserDistribution 안에 성별/연령 버킷 집계 로직이 모두 포함
