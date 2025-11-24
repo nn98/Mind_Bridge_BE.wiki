@@ -51,7 +51,6 @@ private void recordLoginSuccess(String email) {
     log.info("로그인 성공: {}", email);
 }
 ```
-[attached_file:1049]
 
 ---
 
@@ -87,7 +86,6 @@ private UserEntity authenticateUser(LoginRequest request) {
     return user;
 }
 ```
-[attached_file:1049]
 
 </details>
 
