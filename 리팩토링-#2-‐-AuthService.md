@@ -7,7 +7,7 @@
 
 ### 1-1. `loginAndSetCookie` – 한 메서드에 얽혀 있던 책임 분리
 
-```
+```java
 // Before: 인증 + 토큰 생성 + 쿠키 설정 + 마지막 로그인 기록 + 통계 카운트까지 한 메서드에 모두 포함
 
 @Transactional
@@ -29,7 +29,7 @@ public void loginAndSetCookie(LoginRequest request, HttpServletResponse response
 }
 ```
 
-```
+```java
 // After: 인증, 토큰 발급, 로그인 성공 기록을 역할별 메서드로 분리
 
 @Transactional
@@ -57,7 +57,7 @@ private void recordLoginSuccess(String email) {
 
 ### 1-2. 로그인/예외 메시지 상수화
 
-```
+```java
 // Before: 하드코딩된 에러 메시지
 
 private UserEntity authenticateUser(LoginRequest request) {
@@ -72,7 +72,7 @@ private UserEntity authenticateUser(LoginRequest request) {
 }
 ```
 
-```
+```java
 // After: 메시지 상수화로 예외 메시지/코드 관리 일원화
 
 private static final String MESSAGE_INVALID_LOGIN = "이메일 또는 비밀번호가 잘못되었습니다.";
@@ -98,7 +98,7 @@ private UserEntity authenticateUser(LoginRequest request) {
 
 ### 2-1. 아이디 찾기 – 조회/마스킹/로깅 책임 분리
 
-```
+```java
 // Before: 메인 메서드 안에서 Optional 처리 + 예외 + 마스킹 + 로깅까지 처리
 
 @Transactional(readOnly = true)
@@ -119,7 +119,7 @@ public String findAndMaskUserEmail(FindIdRequest request) {
 }
 ```
 
-```
+```java
 // After: 조회 로직을 findUserByPhoneAndNickname 으로 분리 + 메시지 상수화
 
 private static final String MESSAGE_FIND_ID_NOT_FOUND = "일치하는 회원 정보를 찾을 수 없습니다.";
@@ -146,13 +146,12 @@ private UserEntity findUserByPhoneAndNickname(FindIdRequest request) {
     return optionalUser.get();
 }
 ```
-[attached_file:1049]
 
 ---
 
 ### 2-2. 비밀번호 재설정 – 조회/검증/재설정 단계 명확화
 
-```
+```java
 // Before: resetPassword 하나에 조회 + 전화번호 검증 + 임시 비밀번호 생성 + 메일 발송 + 비밀번호 변경 + 예외 처리까지 모두 포함
 
 @Transactional
@@ -185,7 +184,7 @@ public String resetPassword(ResetPasswordRequest request) {
 }
 ```
 
-```
+```java
 // After: findUserByEmail / validatePhoneNumber / resetPasswordWithTemp 로 단계 분리 + 메시지 상수화
 
 private static final String MESSAGE_RESET_EMAIL_NOT_FOUND = "해당 이메일로 등록된 계정이 없습니다.";
@@ -230,13 +229,12 @@ private void resetPasswordWithTemp(UserEntity user, String tempPassword) {
     }
 }
 ```
-[attached_file:1049]
 
 ---
 
 ### 2-3. 임시 비밀번호 생성 – 상수/랜덤 전략 개선
 
-```
+```java
 // Before: 매직 넘버 & Random 직접 생성
 
 private String generateTempPassword() {
@@ -253,7 +251,7 @@ private String generateTempPassword() {
 }
 ```
 
-```
+```java
 // After: 상수화 + SecureRandom 기반 Random 필드로 승격
 
 private static final int TEMP_PASSWORD_LENGTH = 12;
@@ -271,7 +269,5 @@ private String generateTempPassword() {
     return sb.toString();
 }
 ```
-[attached_file:1049]
 
 </details>
-```
