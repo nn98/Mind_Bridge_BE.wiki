@@ -111,8 +111,8 @@ private List<Profile> loadAllProfiles() {
 
 **요지**
 
-- 통계 계산/집계/DTO 변환이 한 메서드에 뒤섞여 있던 걸, “오늘 메트릭/주간 메트릭/전체 유저 목록”으로 책임을 쪼갠 형태다.[^2][^1]
-- 이후 getTodayMetrics, getDailyRange, getWeeklyMetrics 도 같은 헬퍼(toDailyMetricPoint, groupByWeek, toWeeklyMetricPoint, sortWeeklyMetrics)를 재사용하게 되어, 메트릭 계산 규칙을 한 곳에서 관리할 수 있게 된다.[^3][^1]
+- 통계 계산/집계/DTO 변환이 한 메서드에 뒤섞여 있던 걸, “오늘 메트릭/주간 메트릭/전체 유저 목록”으로 책임을 쪼갠 형태.
+- 이후 getTodayMetrics, getDailyRange, getWeeklyMetrics 도 같은 헬퍼(toDailyMetricPoint, groupByWeek, toWeeklyMetricPoint, sortWeeklyMetrics)를 재사용하게 되어, 메트릭 계산 규칙을 한 곳에서 관리할 수 있게 된다.
 
 ***
 
@@ -170,7 +170,7 @@ private DailyMetricPoint toDailyMetricPoint(DailyMetricsEntity e) {
 
 **요지**
 
-- 동일한 DailyMetricPoint 변환 로직을 `toDailyMetricPoint` 로 모아서, 계산 규칙 변경 시 한곳만 수정하면 되게 만들었다.[^4][^1]
+- 동일한 DailyMetricPoint 변환 로직을 `toDailyMetricPoint` 로 모아서, 계산 규칙 변경 시 한곳만 수정하면 되게 만들었다.
 
 ***
 
@@ -282,7 +282,7 @@ private List<WeeklyMetricPoint> sortWeeklyMetrics(List<WeeklyMetricPoint> points
 
 **요지**
 
-- 하나의 거대한 스트림 체인 대신 “그룹핑 → 매핑 → 정렬” 단계로 쪼개서, 각 단계가 하는 일을 이름만으로 파악할 수 있게 했다.[^2][^1]
+- 하나의 거대한 스트림 체인 대신 “그룹핑 → 매핑 → 정렬” 단계로 쪼개서, 각 단계가 하는 일을 이름만으로 파악할 수 있게 했다.
 
 </details>
 
@@ -319,7 +319,7 @@ public Page<AdminUserRow> findUsers(AdminUserSearchRequest request, Pageable pag
         if (request.getAgeTo() != null) {
             predicates.add(cb.lessThanOrEqualTo(root.get("age"), request.getAgeTo()));
         }
-        return cb.and(predicates.toArray(new Predicate[^0]));
+        return cb.and(predicates.toArray(new Predicate[0]));
     };
     Page<UserEntity> page = userRepository.findAll(spec, pageable);
     return page.map(this::toUserRow);
@@ -361,7 +361,7 @@ private Specification<UserEntity> buildUserSpecification(AdminUserSearchRequest 
             predicates.add(cb.lessThanOrEqualTo(root.get("age"), request.getAgeTo()));
         }
 
-        return cb.and(predicates.toArray(new Predicate[^0]));
+        return cb.and(predicates.toArray(new Predicate[0]));
     };
 }
 ```
@@ -369,7 +369,7 @@ private Specification<UserEntity> buildUserSpecification(AdminUserSearchRequest 
 
 **요지**
 
-- 검색 조건이 더 늘어나도 findUsers 본문은 변하지 않고, `buildUserSpecification` 만 수정하면 되도록 의존 방향을 뒤집었다.[^5][^1]
+- 검색 조건이 더 늘어나도 findUsers 본문은 변하지 않고, `buildUserSpecification` 만 수정하면 되도록 의존 방향을 뒤집었다.
 
 ***
 
@@ -394,7 +394,7 @@ public Page<AdminPostRow> findPosts(AdminPostSearchRequest request, Pageable pag
             boolean isPublic = PUBLIC.equalsIgnoreCase(request.getVisibility());
             predicates.add(cb.equal(root.get("isPublic"), isPublic));
         }
-        return cb.and(predicates.toArray(new Predicate[^0]));
+        return cb.and(predicates.toArray(new Predicate[0]));
     };
     Page<PostEntity> page = postRepository.findAll(spec, pageable);
     return page.map(this::toPostRow);
@@ -431,7 +431,7 @@ private Specification<PostEntity> buildPostSpecification(AdminPostSearchRequest 
             predicates.add(cb.equal(root.get("isPublic"), isPublic));
         }
 
-        return cb.and(predicates.toArray(new Predicate[^0]));
+        return cb.and(predicates.toArray(new Predicate[0]));
     };
 }
 ```
@@ -439,7 +439,7 @@ private Specification<PostEntity> buildPostSpecification(AdminPostSearchRequest 
 
 **요지**
 
-- findPosts 메서드는 “페이지 요청 → repo 호출 → DTO 매핑”에만 집중하게 되고, 검색 조건 변경은 `buildPostSpecification` 에서만 관리하게 됐다.[^5][^1]
+- findPosts 메서드는 “페이지 요청 → repo 호출 → DTO 매핑”에만 집중하게 되고, 검색 조건 변경은 `buildPostSpecification` 에서만 관리하게 됐다.
 
 ***
 
@@ -467,8 +467,8 @@ public void deletePost(Long id) {
 
 **요지**
 
-- 실제로 사용하지 않는 `reason` 파라미터를 제거해서, 메서드 시그니처가 진짜 사용하는 정보만 드러내게 했다.[^6][^1]
-- 테스트도 `adminQueryService.deletePost(1L, "테스트 삭제")` → `adminQueryService.deletePost(1L)` 로 맞춰 정리됐다.[^1]
+- 실제로 사용하지 않는 `reason` 파라미터를 제거해서, 메서드 시그니처가 진짜 사용하는 정보만 드러내게 했다.
+- 테스트도 `adminQueryService.deletePost(1L, "테스트 삭제")` → `adminQueryService.deletePost(1L)` 로 맞춰 정리됐다.
 
 </details>
 
@@ -544,7 +544,7 @@ private Map<String, Long> loadAgeBucketCounts() {
 
 **요지**
 
-- getUserDistribution 은 “UserDistribution 조립”에만 집중하고, 실제 집계 로직은 `loadGenderCounts` / `loadAgeBucketCounts` 로 분리됐다.[^2][^1]
-- 성별/연령 버킷 로직을 다른 통계 API에서 재사용하거나, 버킷 정책을 바꿔야 할 때 수정 포인트가 명확해진다.[^7][^1]
+- getUserDistribution 은 “UserDistribution 조립”에만 집중하고, 실제 집계 로직은 `loadGenderCounts` / `loadAgeBucketCounts` 로 분리됐다.
+- 성별/연령 버킷 로직을 다른 통계 API에서 재사용하거나, 버킷 정책을 바꿔야 할 때 수정 포인트가 명확해진다.
 
 </details>
